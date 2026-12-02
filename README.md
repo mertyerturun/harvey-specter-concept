@@ -5,7 +5,9 @@
 An editorial, motion-driven personal website for Harvey Specter, the senior partner from _Suits_,
 designed as if he were a real Manhattan attorney with a real web presence.
 
-[![CI](https://github.com/mertyerturun/harvey-specter-concept/actions/workflows/ci.yml/badge.svg)](https://github.com/mertyerturun/harvey-specter-concept/actions/workflows/ci.yml)
+**[Live site →](https://harvey-specter-concept.vercel.app)**
+
+[![CI/CD](https://github.com/mertyerturun/harvey-specter-concept/actions/workflows/ci.yml/badge.svg)](https://github.com/mertyerturun/harvey-specter-concept/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white)
@@ -129,6 +131,35 @@ Browser form ──POST /api/retain──► Serverless function
 - **Tested.** [Vitest](https://vitest.dev) covers every response path, the honeypot, the per-visitor
   rate limit, failure handling and HTML escaping in the notification email.
 
+## Deployment
+
+Every change ships through one GitHub Actions pipeline,
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml). Nothing deploys unless lint, tests,
+type-check and build pass first.
+
+```
+pull request ──► verify ──► deploy preview ──► preview link posted on the pull request
+push to main ──► verify ──► deploy production ──► harvey-specter-concept.vercel.app
+```
+
+- **Build once, deploy that build.** The runner builds with `vercel build` and uploads the result
+  with `vercel deploy --prebuilt`, so the deployed artefact is exactly what the pipeline built.
+- **GitHub Environments.** Preview and production deployments are recorded as `preview` and
+  `production` environments with their URLs, visible on the repository page.
+- **Safe by default.**
+  - Deploy jobs never run for pull requests from forks, which have no access to secrets.
+  - The Vercel token is read from the environment, never passed on the command line.
+  - The CLI version is pinned, so a new release cannot change the pipeline unannounced.
+  - A newer push to the same pull request cancels the outdated run.
+- **No double deploys.** Vercel's own Git deployments are disabled in
+  [`vercel.json`](vercel.json); the pipeline is the only path to production.
+- **Hardened responses.** `vercel.json` adds security headers (HSTS, `X-Frame-Options`,
+  `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) and caches fingerprinted
+  assets for a year.
+
+Required repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. The API's
+variables (see above) are set in the Vercel project for the Production and Preview environments.
+
 ## Tech stack
 
 | Area      | Choice                                                         |
@@ -143,6 +174,7 @@ Browser form ──POST /api/retain──► Serverless function
 | Email     | Resend                                                         |
 | Testing   | Vitest                                                         |
 | Tooling   | Vite 8, Oxlint, GitHub Actions                                 |
+| Hosting   | Vercel, deployed from GitHub Actions with prebuilt output      |
 | UI setup  | shadcn/ui project structure (`components.json`, `@/` aliases)  |
 
 ## Project structure
