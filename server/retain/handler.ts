@@ -1,5 +1,5 @@
-import { HONEYPOT_FIELD, retainRequestSchema, toFieldErrors } from '../../src/shared/retain'
-import type { RetainRequest, RetainResponse } from '../../src/shared/retain'
+import { HONEYPOT_FIELD, retainRequestSchema, toFieldErrors } from '../../src/shared/retain.js'
+import type { RetainRequest, RetainResponse } from '../../src/shared/retain.js'
 
 /** A request as stored: the validated fields plus what the server adds */
 export interface StoredRetainRequest extends RetainRequest {

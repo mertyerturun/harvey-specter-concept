@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createMemoryStore } from './adapters'
-import { renderRetainEmail } from './email'
-import { createRetainHandler, MAX_BODY_BYTES } from './handler'
-import type { RetainNotifier, StoredRetainRequest } from './handler'
+import { createMemoryStore } from './adapters.js'
+import { renderRetainEmail } from './email.js'
+import { createRetainHandler, MAX_BODY_BYTES } from './handler.js'
+import type { RetainNotifier, StoredRetainRequest } from './handler.js'
 
 const valid = {
   name: 'Louis Litt',

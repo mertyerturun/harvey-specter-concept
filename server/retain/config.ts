@@ -5,9 +5,9 @@ import {
   createMemoryStore,
   createResendNotifier,
   createSupabaseStore
-} from './adapters'
-import { createRetainHandler } from './handler'
-import type { RetainNotifier, RetainStore } from './handler'
+} from './adapters.js'
+import { createRetainHandler } from './handler.js'
+import type { RetainNotifier, RetainStore } from './handler.js'
 
 const envSchema = z.object({
   SUPABASE_URL: z.url(),
