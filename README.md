@@ -1,0 +1,170 @@
+<div align="center">
+
+# Harvey Specter — Personal Attorney Website
+
+An editorial, motion-driven personal website for Harvey Specter, the senior partner from _Suits_,
+designed as if he were a real Manhattan attorney with a real web presence.
+
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white)
+![Motion](https://img.shields.io/badge/Motion-14-ff4d8d)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+
+</div>
+
+![Desktop hero](docs/screenshots/hero-desktop.png)
+
+## Overview
+
+The brief: take a fictional character with a very strong personality and answer one question,
+_what would his website look like if he were real?_ Harvey Specter is confident, precise and
+expensive, so the site is built around the same ideas. It uses an oversized editorial type, a
+restrained three-colour palette (ink, paper and oxblood) and motion that feels deliberate rather
+than decorative.
+
+The page is a single-page experience with five parts:
+
+| Section       | What it does                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Hero**      | Ink splash intro, a giant split name, a cut-out portrait, an interactive case-file carousel and a self-typing memo. |
+| **Practice**  | Four practice areas presented as an editorial index.                                                                |
+| **Record**    | Credentials as a compact, scannable grid.                                                                           |
+| **Rules**     | "The Specter rules": signature lines set as large pull quotes.                                                      |
+| **Contact**   | A retainer request form with validation and a confirmation state.                                                   |
+
+## Features
+
+- **Opening sequence**: the name is traced in outline on a page of ink, flooded with light and
+  then opened onto the hero through an expanding mask. Any key or click skips it.
+- **Ink spotlight cursor**: on pointer devices a custom cursor follows the mouse. Inside its
+  radius the name switches to outlined type and the portrait to an ink-and-oxblood duotone.
+- **Depth parallax**: the name and the portrait drift on separate spring-driven layers.
+- **3D case files**: each case is a hardcover built entirely in CSS (cover, spine, page edge,
+  back). It tilts toward the cursor, opens on click to show the closing argument and rotates
+  automatically.
+- **Self-writing memo**: a typewriter loop that types, stamps "Served", seals the envelope with
+  a wax monogram and postmarks it.
+- **Responsive composition**: a dedicated wide-screen layout measured on a 1280-unit grid with
+  container queries, and a stacked layout for tablets and phones.
+
+![Mobile views](docs/screenshots/mobile.png)
+
+## Engineering highlights
+
+- **Content separated from presentation.** All copy, case files, credentials and theme tokens
+  live in [`src/content/harvey.ts`](src/content/harvey.ts). Editing the site never touches layout
+  code.
+- **Reusable, typed hero component.** [`elias-author-hero.tsx`](src/components/ui/elias-author-hero.tsx)
+  is a fully prop-driven component. I extended it with:
+  - a `theme` prop that drives every colour through CSS custom properties, including the SVG
+    duotone filter, whose colour tables are computed from the theme at runtime;
+  - a `nameScale` prop so names of any length fit the composition, with everything placed below
+    the name repositioning from the real line heights;
+  - an aspect-ratio-aware portrait layout, so any cut-out image sits correctly;
+  - four new code-drawn SVG cover illustrations.
+- **Performance-minded animation.**
+  - Motion is loaded through `LazyMotion` with the `domAnimation` feature set.
+  - Animations run on transforms, opacity and clip-path.
+  - The self-running loops pause when the hero leaves the viewport or the tab is hidden, using
+    `IntersectionObserver` and the Page Visibility API, and resume exactly where they stopped.
+- **Accessibility built in.**
+  - Every animation respects `prefers-reduced-motion`: the hero renders in its final state and
+    the splash is skipped.
+  - Decorative layers are `aria-hidden`.
+  - Animated text has screen-reader equivalents, and the opened case file is announced through
+    an `aria-live` region.
+  - Focus states are visible, and the case file can be closed with <kbd>Esc</kbd>.
+- **Type-safe end to end.** Strict TypeScript, typed content objects shared between the content
+  layer and the component, and a CI pipeline that lints, type-checks and builds every push.
+
+## Tech stack
+
+| Area      | Choice                                                         |
+| --------- | -------------------------------------------------------------- |
+| Framework | React 19                                                       |
+| Language  | TypeScript (strict)                                            |
+| Styling   | Tailwind CSS v4 with CSS custom properties, container queries  |
+| Animation | Motion (`motion/react`)                                        |
+| Icons     | lucide-react                                                   |
+| Tooling   | Vite 8, Oxlint, GitHub Actions                                 |
+| UI setup  | shadcn/ui project structure (`components.json`, `@/` aliases)  |
+
+## Project structure
+
+```
+src/
+├── components/
+│   ├── ui/
+│   │   └── elias-author-hero.tsx   # Hero: splash, name, portrait, case files, memo, cursor
+│   └── site-sections.tsx           # Practice, Record, Rules, Contact and Footer
+├── content/
+│   └── harvey.ts                   # All copy, case files, credentials and theme tokens
+├── lib/
+│   └── utils.ts                    # cn() class name helper
+├── App.tsx
+├── main.tsx
+└── index.css                       # Tailwind v4 theme tokens and base styles
+public/
+└── images/                         # Optimised WebP portrait cut-out
+```
+
+## Getting started
+
+Requires Node.js 20.19 or newer.
+
+```bash
+git clone <repository-url>
+cd harvey-specter
+npm install
+npm run dev
+```
+
+The site runs at `http://localhost:5173`.
+
+| Script              | Description                                  |
+| ------------------- | -------------------------------------------- |
+| `npm run dev`       | Start the development server                 |
+| `npm run build`     | Type-check and build for production          |
+| `npm run preview`   | Preview the production build locally         |
+| `npm run lint`      | Lint the source with Oxlint                  |
+| `npm run typecheck` | Run the TypeScript compiler                  |
+
+## Customising
+
+The component is not tied to this character. To turn it into a different person's site, edit
+[`src/content/harvey.ts`](src/content/harvey.ts):
+
+```ts
+export const HERO: EliasProps = {
+  theme: { page: '#f3f0ea', accent: '#a3201b', ink: '#0e1014', muted: '#6b6662', paper: '#e6e0d5' },
+  nameScale: { first: 0.68, last: 0.92 },
+  name: { first: 'Harvey', last: 'Specter' },
+  // intro, portrait, books (case files), letter (memo), navigation…
+}
+```
+
+## Screenshots
+
+| Practice                                              | Record                                            |
+| ----------------------------------------------------- | ------------------------------------------------- |
+| ![Practice](docs/screenshots/section-practice.png)    | ![Record](docs/screenshots/section-record.png)    |
+| **Rules**                                             | **Contact**                                       |
+| ![Rules](docs/screenshots/section-rules.png)          | ![Contact](docs/screenshots/section-contact.png)  |
+
+## Credits
+
+- **Concept, design adaptation and development:** Mert Yerturun.
+- **Hero component:** adapted and extended from the open-source _Elias_ editorial author hero.
+- **Portrait:** model photograph by [Jeremy McGilvrey](https://unsplash.com/photos/man-in-black-suit-jacket-Mum-4dB0VsE)
+  on Unsplash, used under the Unsplash License. The background was removed locally.
+- **Typefaces:** Inter, Figtree and IBM Plex Mono via Google Fonts.
+
+_Harvey Specter_ and _Suits_ belong to their respective rights holders. This is an independent,
+non-commercial portfolio piece. It is not affiliated with or endorsed by the show's creators,
+network or cast, and it offers no legal services.
+
+## License
+
+The source code is released under the [MIT License](LICENSE).
