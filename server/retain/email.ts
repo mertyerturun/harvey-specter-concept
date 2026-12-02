@@ -1,4 +1,4 @@
-import type { StoredRetainRequest } from './handler'
+import type { StoredRetainRequest } from './handler.js'
 
 const escapeHtml = (value: string) =>
   value

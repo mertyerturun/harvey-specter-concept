@@ -42,7 +42,7 @@ export const retainApiPlugin = (): Plugin => {
 
   const load = async (server: ViteDevServer) => {
     const env = loadEnv(server.config.mode, server.config.root, '')
-    const { createRetainHandlerFromEnv } = (await server.ssrLoadModule('/server/retain/config.ts')) as typeof import('../retain/config')
+    const { createRetainHandlerFromEnv } = (await server.ssrLoadModule('/server/retain/config.ts')) as typeof import('../retain/config.js')
 
     return createRetainHandlerFromEnv(env, { development: true })
   }

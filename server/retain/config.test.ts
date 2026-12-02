@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { normalizeSupabaseUrl } from './config'
+import { normalizeSupabaseUrl } from './config.js'
 
 describe('normalizeSupabaseUrl', () => {
   it('keeps a bare project URL as it is', () => {

@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
-import { renderRetainEmail } from './email'
-import type { RetainNotifier, RetainStore, StoredRetainRequest } from './handler'
+import { renderRetainEmail } from './email.js'
+import type { RetainNotifier, RetainStore, StoredRetainRequest } from './handler.js'
 
 const TABLE = 'retainer_requests'
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { retainRequestSchema, toFieldErrors } from './retain'
+import { retainRequestSchema, toFieldErrors } from './retain.js'
 
 const valid = {
   name: 'Jessica Pearson',

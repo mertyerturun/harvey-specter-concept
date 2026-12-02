@@ -1,4 +1,4 @@
-import { createRetainHandlerFromEnv, RetainConfigError } from '../server/retain/config'
+import { createRetainHandlerFromEnv, RetainConfigError } from '../server/retain/config.js'
 
 /**
  * Vercel Function: POST /api/retain. The handler is built once per instance and reused across invocations.
