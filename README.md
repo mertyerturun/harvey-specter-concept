@@ -5,7 +5,7 @@
 An editorial, motion-driven personal website for Harvey Specter, the senior partner from _Suits_,
 designed as if he were a real Manhattan attorney with a real web presence.
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/mertyerturun/harvey-specter-concept/actions/workflows/ci.yml/badge.svg)](https://github.com/mertyerturun/harvey-specter-concept/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white)
@@ -115,8 +115,8 @@ public/
 Requires Node.js 20.19 or newer.
 
 ```bash
-git clone <repository-url>
-cd harvey-specter
+git clone https://github.com/mertyerturun/harvey-specter-concept.git
+cd harvey-specter-concept
 npm install
 npm run dev
 ```
