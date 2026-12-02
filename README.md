@@ -20,9 +20,9 @@ designed as if he were a real Manhattan attorney with a real web presence.
 
 The brief: take a fictional character with a very strong personality and answer one question,
 _what would his website look like if he were real?_ Harvey Specter is confident, precise and
-expensive, so the site is built around the same ideas. It uses an oversized editorial type, a
-restrained three-colour palette (ink, paper and oxblood) and motion that feels deliberate rather
-than decorative.
+expensive, so the site is built around the same ideas: oversized editorial type, a quiet-luxury
+palette drawn from his navy suits and his Manhattan corner office, and motion that feels deliberate
+rather than decorative.
 
 The page is a single-page experience with five parts:
 
@@ -50,6 +50,24 @@ The page is a single-page experience with five parts:
   container queries, and a stacked layout for tablets and phones.
 
 ![Mobile views](docs/screenshots/mobile.png)
+
+## Visual identity
+
+Quiet luxury, old-money restraint and Manhattan corporate elegance. Navy carries the page, charcoal
+the surfaces and ivory the type. Champagne gold is reserved for the few details that should catch
+the eye, so the site never reads as a generic black-and-gold luxury template.
+
+| Token          | Hex       | Share | Role                                               |
+| -------------- | --------- | ----- | -------------------------------------------------- |
+| Midnight Navy  | `#101820` | ~55%  | Page background and the strongest surfaces         |
+| Charcoal       | `#202326` | ~20%  | Cards, practice section, secondary surfaces        |
+| Ivory          | `#F2F0EB` | ~15%  | Headlines, body type, the memo and the rules page  |
+| Champagne Gold | `#B99A62` | ~7%   | Calls to action, hairlines, active and hover states |
+| Steel Blue     | `#53616D` | ~3%   | Dividers, captions on ivory, cover details         |
+
+Supporting tones: Muted Gray `#92999F` for secondary text on dark surfaces, where it meets WCAG AA
+contrast, and Deep Black `#0B0E11` for the opening splash and the footer. Gold is always a flat
+colour: no gradients, metallic sheens or glows.
 
 ## Engineering highlights
 
