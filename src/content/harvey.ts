@@ -6,11 +6,19 @@ import type { EliasProps, EliasTheme } from '@/components/ui/elias-author-hero'
  */
 
 export const THEME: EliasTheme = {
-  page: '#f3f0ea',
-  accent: '#a3201b',
-  ink: '#0e1014',
-  muted: '#6b6662',
-  paper: '#e6e0d5'
+  page: '#101820', // Midnight Navy
+  accent: '#b99a62', // Champagne Gold, used sparingly
+  ink: '#f2f0eb', // Ivory
+  muted: '#92999f', // Muted Gray: secondary text that stays readable on navy
+  paper: '#202326', // Charcoal
+  deep: '#0b0e11', // Deep Black: the opening splash
+  onDeep: '#f2f0eb',
+  nameFirst: '#92999f',
+  nameLast: '#f2f0eb',
+  sheet: '#f2f0eb', // The memo and the open case files are ivory paper
+  sheetInk: '#101820',
+  sheetMuted: '#53616d', // Steel Blue
+  sheetAccent: '#101820'
 }
 
 export const PORTRAIT = {
@@ -32,7 +40,7 @@ export const CASE_FILES: NonNullable<EliasProps['books']> = [
     coverLines: ['The', 'Hessing-', 'ton', 'defense'],
     topics: ['Trial', 'Energy', 'Acquittal'],
     art: 'skyline',
-    colors: { cover: '#16202f', type: '#f3f0ea', spine: '#a3201b' },
+    colors: { cover: '#101820', type: '#f2f0eb', spine: '#b99a62' },
     chapter: 'Closing argument',
     chapterTitle: 'Reasonable doubt',
     text: 'They came with a story. We came with the truth, a timeline and a witness they never saw coming. The jury was out for three hours.'
@@ -43,7 +51,7 @@ export const CASE_FILES: NonNullable<EliasProps['books']> = [
     coverLines: ['The', 'McKernon', 'merger'],
     topics: ['M&A', 'Automotive', 'Negotiation'],
     art: 'chess',
-    colors: { cover: '#2a2e35', type: '#f3f0ea', spine: '#d6b26a' },
+    colors: { cover: '#53616d', type: '#f2f0eb', spine: '#202326' },
     chapter: 'Term sheet',
     chapterTitle: 'Leverage first',
     text: 'Every deal has a moment where someone blinks. You walk in knowing exactly when that moment is, and you make sure it is not you.'
@@ -54,7 +62,7 @@ export const CASE_FILES: NonNullable<EliasProps['books']> = [
     coverLines: ['Gillis', 'Indus-', 'tries'],
     topics: ['Hostile bid', 'Defense', 'Boardroom'],
     art: 'scales',
-    colors: { cover: '#4a1414', type: '#f3f0ea', spine: '#d6b26a' },
+    colors: { cover: '#f2f0eb', type: '#101820', spine: '#101820' },
     chapter: 'Board memo',
     chapterTitle: 'Not for sale',
     text: 'The raider had the money and the press. We had the board, the bylaws and forty-eight hours. Forty-eight hours was plenty.'
@@ -65,7 +73,7 @@ export const CASE_FILES: NonNullable<EliasProps['books']> = [
     coverLines: ['Liberty', 'Rail'],
     topics: ['Class action', 'Transport', 'Settlement'],
     art: 'vinyl',
-    colors: { cover: '#1c1c1f', type: '#f3f0ea', spine: '#a3201b' },
+    colors: { cover: '#202326', type: '#f2f0eb', spine: '#53616d' },
     chapter: 'Settlement',
     chapterTitle: 'Win big',
     text: 'You want to lose small. I want to win big. The number they wrote on the napkin was the opening offer, not the end of the conversation.'
