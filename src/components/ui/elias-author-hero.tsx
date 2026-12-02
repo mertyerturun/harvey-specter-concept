@@ -99,6 +99,22 @@ export interface EliasTheme {
   muted: string
   /** The paper the portrait stands on and the book card */
   paper: string
+  /** Background of the opening splash and the darkest duotone stop. Default: ink */
+  deep?: string
+  /** Text on the splash. Default: page */
+  onDeep?: string
+  /** Colour of the first giant name line. Default: accent */
+  nameFirst?: string
+  /** Colour of the second giant name line. Default: ink */
+  nameLast?: string
+  /** Paper of the letter sheet and the open book pages. Default: #fbf9f5 */
+  sheet?: string
+  /** Text on the sheet. Default: ink */
+  sheetInk?: string
+  /** Secondary text on the sheet. Default: muted */
+  sheetMuted?: string
+  /** Stamp and chapter eyebrow on the sheet. Default: accent */
+  sheetAccent?: string
 }
 
 export interface EliasMotion {
@@ -319,10 +335,15 @@ const channels = (hex: string): [number, number, number] => {
 }
 
 // The duotone's four stops per channel: ink, a warm dark grey (so the coat keeps its texture), accent, page
+const luminance = ([r, g, b]: number[]) => 0.2126 * r + 0.7152 * g + 0.0722 * b
+
 const duotoneTables = (theme: EliasTheme) => {
-  const ink = channels(theme.ink)
+  const pageTone = channels(theme.page)
+  const inkTone = channels(theme.ink)
+  const pageIsLight = luminance(pageTone) >= luminance(inkTone)
+  const ink = theme.deep ? channels(theme.deep) : pageIsLight ? inkTone : pageTone
   const accent = channels(theme.accent)
-  const page = channels(theme.page)
+  const page = pageIsLight ? pageTone : inkTone
   const grey = ink.map((value, index) => value + (page[index] - value) * 0.18)
 
   return [0, 1, 2].map(index => [ink[index], grey[index], accent[index], page[index]].map(value => value.toFixed(3)).join(' '))
@@ -466,16 +487,16 @@ const AuthorCoverSkyline = (props: SVGProps<SVGSVGElement>) => {
 
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
-      <rect width='100' height='139' fill='#16202f' />
-      <circle cx='80' cy='70' r='6' fill='#e9d8ae' />
+      <rect width='100' height='139' fill='#101820' />
+      <circle cx='80' cy='70' r='6' fill='#f2f0eb' />
       {towers.map(tower => (
-        <rect key={tower.x} x={tower.x} y={128 - tower.h} width={tower.w} height={tower.h} fill='#24324a' />
+        <rect key={tower.x} x={tower.x} y={128 - tower.h} width={tower.w} height={tower.h} fill='#1d2a38' />
       ))}
-      <rect x='50' y='54' width='2' height='8' fill='#24324a' />
+      <rect x='50' y='54' width='2' height='8' fill='#1d2a38' />
       {lit.map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width='2.2' height='3' fill='#d9b46a' />
+        <rect key={`${x}-${y}`} x={x} y={y} width='2.2' height='3' fill='#b99a62' />
       ))}
-      <rect y='128' width='100' height='11' fill='#0f1622' />
+      <rect y='128' width='100' height='11' fill='#0b0e11' />
     </svg>
   )
 }
@@ -484,19 +505,19 @@ const AuthorCoverSkyline = (props: SVGProps<SVGSVGElement>) => {
 const AuthorCoverScales = (props: SVGProps<SVGSVGElement>) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
-      <rect width='100' height='139' fill='#4a1414' />
-      <g fill='none' stroke='#d6b26a' strokeWidth='1.6' strokeLinecap='round'>
+      <rect width='100' height='139' fill='#f2f0eb' />
+      <g fill='none' stroke='#101820' strokeWidth='1.6' strokeLinecap='round'>
         <path d='M50 72v46' />
         <path d='M24 80h52' />
         <path d='M24 80l-9 20M24 80l9 20M76 80l-9 20M76 80l9 20' />
       </g>
-      <g fill='#d6b26a'>
+      <g fill='#101820'>
         <circle cx='50' cy='72' r='2.4' />
         <path d='M13 100a11 6 0 0 0 22 0Z' />
         <path d='M65 100a11 6 0 0 0 22 0Z' />
-        <rect x='38' y='117' width='24' height='3' rx='1' />
       </g>
-      <rect y='126' width='100' height='13' fill='#3a0f0f' />
+      <rect x='38' y='117' width='24' height='3' rx='1' fill='#b99a62' />
+      <rect y='126' width='100' height='13' fill='#e3dfd6' />
     </svg>
   )
 }
@@ -505,17 +526,17 @@ const AuthorCoverScales = (props: SVGProps<SVGSVGElement>) => {
 const AuthorCoverVinyl = (props: SVGProps<SVGSVGElement>) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
-      <rect width='100' height='139' fill='#1c1c1f' />
-      <circle cx='66' cy='100' r='34' fill='#0b0b0c' />
-      <g fill='none' stroke='#26262b' strokeWidth='0.7'>
+      <rect width='100' height='139' fill='#202326' />
+      <circle cx='66' cy='100' r='34' fill='#0b0e11' />
+      <g fill='none' stroke='#1c2025' strokeWidth='0.7'>
         <circle cx='66' cy='100' r='30' />
         <circle cx='66' cy='100' r='26' />
         <circle cx='66' cy='100' r='22' />
         <circle cx='66' cy='100' r='18' />
       </g>
-      <circle cx='66' cy='100' r='11' fill='#a3201b' />
-      <circle cx='66' cy='100' r='1.6' fill='#1c1c1f' />
-      <path d='M40 76a34 34 0 0 1 12-8' fill='none' stroke='#3a3a40' strokeWidth='1.2' strokeLinecap='round' />
+      <circle cx='66' cy='100' r='11' fill='#b99a62' />
+      <circle cx='66' cy='100' r='1.6' fill='#202326' />
+      <path d='M40 76a34 34 0 0 1 12-8' fill='none' stroke='#33383d' strokeWidth='1.2' strokeLinecap='round' />
     </svg>
   )
 }
@@ -530,7 +551,7 @@ const AuthorCoverChess = (props: SVGProps<SVGSVGElement>) => {
 
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
-      <rect width='100' height='139' fill='#2a2e35' />
+      <rect width='100' height='139' fill='#53616d' />
       {squares.map(square => (
         <rect
           key={`${square.x}-${square.y}`}
@@ -538,10 +559,10 @@ const AuthorCoverChess = (props: SVGProps<SVGSVGElement>) => {
           y={square.y}
           width='12.5'
           height='11'
-          fill={square.dark ? '#1f2228' : '#3a3f48'}
+          fill={square.dark ? '#3e4a55' : '#4a5763'}
         />
       ))}
-      <g fill='#efe6d6'>
+      <g fill='#f2f0eb'>
         <circle cx='62' cy='78' r='6' />
         <path d='M58 84h8l3 16h-14Z' />
         <rect x='52' y='99' width='20' height='5' rx='1.5' />
@@ -901,10 +922,10 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
 
   const lines = (
     <>
-      <text x={500} y={firstBaseline} fontSize={firstSize} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
+      <text x={500} y={firstBaseline} fontSize={firstSize} letterSpacing='0.02em' fill='var(--color-ea-name-first)'>
         {NAME.first.toUpperCase()}
       </text>
-      <text x={500} y={lastBaseline} fontSize={lastSize} letterSpacing='0.02em' fill='var(--color-ea-page)'>
+      <text x={500} y={lastBaseline} fontSize={lastSize} letterSpacing='0.02em' fill='var(--color-ea-on-deep)'>
         {NAME.last.toUpperCase()}
       </text>
     </>
@@ -913,13 +934,13 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
   return (
     <m.div
       aria-hidden
-      className='ea-splash bg-ea-ink fixed top-0 left-0 z-50 flex h-svh w-full flex-col'
+      className='ea-splash bg-ea-deep fixed top-0 left-0 z-50 flex h-svh w-full flex-col'
       style={{ maskImage, WebkitMaskImage: maskImage }}
       onPointerDown={open}
     >
       <div className='ea-wrap flex h-19 shrink-0 items-center'>
         <m.p
-          className='text-ea-page/70 flex gap-[0.6em] text-[11px] font-medium tracking-[0.2em] uppercase'
+          className='text-ea-on-deep/70 flex gap-[0.6em] text-[11px] font-medium tracking-[0.2em] uppercase'
           initial={{ opacity: 0 }}
           animate={tracing ? { opacity: 1 } : undefined}
           transition={{ delay: 0.2, duration: 0.8 }}
@@ -1879,10 +1900,10 @@ const HeroSection = () => {
                   <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
 
                   {/* The first name is set letter by letter from below; the last drops in from above, right to left */}
-                  <m.span className='ea-name-first text-ea-accent' style={{ x: firstX, y: firstY }}>
+                  <m.span className='ea-name-first text-ea-name-first' style={{ x: firstX, y: firstY }}>
                     <MaskedWord text={NAME.first} delay={delays.first} from='below' />
                   </m.span>
-                  <m.span className='ea-name-last text-ea-ink' style={{ x: lastX, y: lastY }}>
+                  <m.span className='ea-name-last text-ea-name-last' style={{ x: lastX, y: lastY }}>
                     <MaskedWord text={NAME.last} delay={delays.last} from='above' reverse />
                   </m.span>
                 </h1>
@@ -1960,6 +1981,14 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
   --color-ea-ink: ${DEFAULT_THEME.ink};
   --color-ea-muted: ${DEFAULT_THEME.muted};
   --color-ea-paper: ${DEFAULT_THEME.paper};
+  --color-ea-deep: var(--color-ea-ink);
+  --color-ea-on-deep: var(--color-ea-page);
+  --color-ea-name-first: var(--color-ea-accent);
+  --color-ea-name-last: var(--color-ea-ink);
+  --color-ea-sheet: #fbf9f5;
+  --color-ea-sheet-ink: var(--color-ea-ink);
+  --color-ea-sheet-muted: var(--color-ea-muted);
+  --color-ea-sheet-accent: var(--color-ea-accent);
 
   --font-ea-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-ea-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
@@ -1985,8 +2014,17 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
   .text-ea-page {
     color: var(--color-ea-page);
   }
-  .text-ea-page\\/70 {
-    color: color-mix(in oklab, var(--color-ea-page) 70%, transparent);
+  .bg-ea-deep {
+    background-color: var(--color-ea-deep);
+  }
+  .text-ea-on-deep\\/70 {
+    color: color-mix(in oklab, var(--color-ea-on-deep) 70%, transparent);
+  }
+  .text-ea-name-first {
+    color: var(--color-ea-name-first);
+  }
+  .text-ea-name-last {
+    color: var(--color-ea-name-last);
   }
   .text-ea-ink {
     color: var(--color-ea-ink);
@@ -2391,12 +2429,12 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
 /* The ink spotlight's twins: the name as outlined type, the portrait through the ink duotone filter */
 .ea-ink-first,
 .ea-ink-last {
-  color: var(--color-ea-accent);
+  color: var(--color-ea-name-first);
   filter: url(#ea-ink-outline);
 }
 
 .ea-ink-last {
-  color: var(--color-ea-ink);
+  color: var(--color-ea-name-last);
 }
 
 .ea-ink-portrait {
@@ -2555,13 +2593,13 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
 .ea-letter-sheet {
   padding: 24px 22px 18px;
   border-radius: 4px;
-  background: #fbf9f5;
-  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-ea-ink) 45%, transparent);
+  background: var(--color-ea-sheet);
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-ea-deep) 55%, transparent);
 }
 
 .ea-letter-eyebrow {
   padding-right: 64px;
-  color: var(--color-ea-muted);
+  color: var(--color-ea-sheet-muted);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.24em;
@@ -2577,9 +2615,9 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
   width: 76px;
   height: 76px;
   padding: 0 0 0 0.16em;
-  border: 2px solid var(--color-ea-accent);
+  border: 2px solid var(--color-ea-sheet-accent);
   border-radius: 50%;
-  color: var(--color-ea-accent);
+  color: var(--color-ea-sheet-accent);
   font-size: 10.5px;
   font-weight: 700;
   line-height: 1.3;
@@ -2601,15 +2639,15 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
 }
 
 .ea-letter-stamp.is-pressed {
-  background: var(--color-ea-accent);
-  color: var(--color-ea-page);
+  background: var(--color-ea-sheet-accent);
+  color: var(--color-ea-sheet);
   transform: rotate(0deg) scale(0.86);
 }
 
 .ea-letter-greeting {
   display: block;
   margin-top: 20px;
-  color: var(--color-ea-ink);
+  color: var(--color-ea-sheet-ink);
   font-family: var(--font-ea-mono);
   font-size: 17px;
 }
@@ -2622,7 +2660,7 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-ea-ink);
+  color: var(--color-ea-sheet-ink);
   caret-color: var(--color-ea-accent);
   font-family: var(--font-ea-mono);
   font-size: 17px;
@@ -2654,7 +2692,7 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
 
 .ea-letter-meta {
   margin-top: auto;
-  color: var(--color-ea-muted);
+  color: var(--color-ea-sheet-muted);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -2671,6 +2709,7 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
 
 .ea-letter-envelope-view .ea-letter-eyebrow {
   padding-right: 0;
+  color: var(--color-ea-muted);
 }
 
 /**
@@ -2754,15 +2793,10 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
   aspect-ratio: 1;
   margin: -8.5cqw 0 0 -8.5cqw;
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    color-mix(in srgb, var(--color-ea-accent) 72%, white),
-    var(--color-ea-accent) 55%,
-    color-mix(in srgb, var(--color-ea-accent) 72%, black)
-  );
+  background: var(--color-ea-accent);
   box-shadow:
-    0 3px 6px rgb(23 20 18 / 0.3),
-    inset 0 0 0 0.9cqw rgb(255 255 255 / 0.16);
+    0 3px 6px rgb(11 14 17 / 0.3),
+    inset 0 0 0 0.9cqw color-mix(in srgb, var(--color-ea-accent) 82%, black);
   color: rgb(246 244 240 / 0.9);
   font-size: 6.5cqw;
   font-weight: 900;
@@ -3216,12 +3250,12 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
   justify-content: center;
   gap: 2.5cqh;
   padding: 0 10% 0 14%;
-  background: linear-gradient(to right, rgb(23 20 18 / 0.12), transparent 14%), #fbf9f5;
+  background: linear-gradient(to right, rgb(23 20 18 / 0.12), transparent 14%), var(--color-ea-sheet);
   transform: translateZ(calc(var(--ea-book-depth) / 2 - 2px));
 }
 
 .ea-book-page-chapter {
-  color: var(--color-ea-accent);
+  color: var(--color-ea-sheet-accent);
   font-size: 3cqh;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -3229,7 +3263,7 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
 }
 
 .ea-book-page-text {
-  color: #2a2522;
+  color: var(--color-ea-sheet-ink);
   font-size: 3.8cqh;
   line-height: 1.5;
 }
@@ -3239,7 +3273,7 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
   bottom: 6%;
   left: 0;
   right: 0;
-  color: var(--color-ea-muted);
+  color: var(--color-ea-sheet-muted);
   font-size: 3cqh;
   text-align: center;
 }
@@ -3283,13 +3317,13 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
   gap: 2.5cqh;
   padding: 0 12%;
   border-radius: 5px 2px 2px 5px;
-  background: linear-gradient(to left, rgb(23 20 18 / 0.12), transparent 14%), #fbf9f5;
+  background: linear-gradient(to left, rgb(23 20 18 / 0.12), transparent 14%), var(--color-ea-sheet);
   transform: rotateY(180deg);
 }
 
 .ea-book-inside-title {
-  color: var(--color-ea-ink);
-  font-size: 8cqh;
+  color: var(--color-ea-sheet-ink);
+  font-size: 6.6cqh;
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.02em;
@@ -3349,6 +3383,25 @@ const BLOCK_CSS = `/* Theme tokens of the block, scoped to the component; the ro
 }
 `
 
+// The optional theme tokens as CSS variables, leaving out the ones not set
+const OPTIONAL_TOKENS = {
+  deep: '--color-ea-deep',
+  onDeep: '--color-ea-on-deep',
+  nameFirst: '--color-ea-name-first',
+  nameLast: '--color-ea-name-last',
+  sheet: '--color-ea-sheet',
+  sheetInk: '--color-ea-sheet-ink',
+  sheetMuted: '--color-ea-sheet-muted',
+  sheetAccent: '--color-ea-sheet-accent'
+} as const
+
+const optionalTokens = (theme: EliasTheme) =>
+  Object.fromEntries(
+    (Object.keys(OPTIONAL_TOKENS) as Array<keyof typeof OPTIONAL_TOKENS>)
+      .filter(key => theme[key])
+      .map(key => [OPTIONAL_TOKENS[key], theme[key]])
+  )
+
 const Elias = ({
   brand = { name: '', href: '#' },
   navLinks = { left: [], right: [] },
@@ -3406,6 +3459,7 @@ const Elias = ({
     '--color-ea-ink': resolvedTheme.ink,
     '--color-ea-muted': resolvedTheme.muted,
     '--color-ea-paper': resolvedTheme.paper,
+    ...optionalTokens(resolvedTheme),
     '--ea-s1': resolvedScale.first,
     '--ea-s2': resolvedScale.last,
     ...(portrait ? { '--ea-portrait-ratio': portrait.width / portrait.height } : {})
