@@ -13,10 +13,14 @@ designed as if he were a real Manhattan attorney with a real web presence.
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white)
 ![Motion](https://img.shields.io/badge/Motion-14-ff4d8d)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ecf8e?logo=supabase&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)
 
 </div>
 
-![Desktop hero](docs/screenshots/hero-desktop.png)
+![Opening sequence, ink spotlight cursor, self-writing memo and the 3D case file opening](docs/demo.gif)
+
+<sub>Opening sequence → ink spotlight and depth on the cursor → the memo typing, stamping and sealing → a case file opening. Recorded from the live site.</sub>
 
 ## Overview
 
@@ -272,6 +276,8 @@ export const HERO: EliasProps = {
 ```
 
 ## Screenshots
+
+![Desktop hero](docs/screenshots/hero-desktop.png)
 
 | Practice                                              | Record                                            |
 | ----------------------------------------------------- | ------------------------------------------------- |
