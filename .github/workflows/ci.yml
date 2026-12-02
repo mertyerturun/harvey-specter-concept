@@ -84,7 +84,7 @@ jobs:
               '',
               `| Commit | URL |`,
               `| --- | --- |`,
-              `| \`${context.sha.slice(0, 7)}\` | ${process.env.PREVIEW_URL} |`
+              `| \`${context.payload.pull_request.head.sha.slice(0, 7)}\` | ${process.env.PREVIEW_URL} |`
             ].join('\n')
             const { owner, repo } = context.repo
             const issue_number = context.issue.number
